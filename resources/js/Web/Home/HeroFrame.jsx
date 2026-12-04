@@ -1,9 +1,8 @@
 import React from "react";
 import FrameIMG from "../../../../public/img/frame-pic.jpg";
+import { openContactModal } from "../../Components/ContactModal.jsx";
 
 export default function HeroFrame({ url, lang = "es" }) {
-
-    console.log(lang);
     const frameText = {
         es: {
             eyebrow: "DISEÑO & DESARROLLO WEB A MEDIDA",
@@ -63,7 +62,7 @@ export default function HeroFrame({ url, lang = "es" }) {
                     </a>
 
                     <a
-                        href="#contacto"
+                        onClick={openContactModal}
                         className="fp-hero__contact"
                     >
                         {text.contact}
@@ -72,6 +71,7 @@ export default function HeroFrame({ url, lang = "es" }) {
                             aria-hidden="true"
                         />
                     </a>
+
                 </div>
 
                 <div className="fp-hero__details">

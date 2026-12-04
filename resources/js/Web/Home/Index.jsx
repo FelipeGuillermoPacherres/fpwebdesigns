@@ -6,9 +6,9 @@ import AboutFrame from "./AboutFrame.jsx";
 import SituationsFrame from "./SituationsFrame.jsx";
 import ProjectsFrame from "./ProjectsFrame.jsx";
 import ServicesFrame from "./ServicesFrame.jsx";
+import ContactModal from "../../Components/ContactModal.jsx";
 
-
-export default function index({url, lang = 'es'}) {
+export default function index({url, lang = 'es', phoneCountry = 'US'}) {
     return(
         <>
             <HeroFrame url={url} lang={lang} />
@@ -23,16 +23,18 @@ export default function index({url, lang = 'es'}) {
 
             <SituationsFrame lang={lang} />
 
+            <div id="servicios" className="anchor">
+                <Divider />
+                <ServicesFrame lang={lang} />
+            </div>
+
             <div id="proyectos" className="anchor">
                 <Divider />
 
                 <ProjectsFrame lang={lang} />
             </div>
 
-            <div id="servicios" className="anchor">
-                <Divider />
-                <ServicesFrame lang={lang} />
-            </div>
+            <ContactModal lang={lang} defaultCountry={phoneCountry}/>
         </>
     )
 }

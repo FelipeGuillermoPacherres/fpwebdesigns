@@ -74,6 +74,10 @@
         min-height: 50px;
         font-size: 0.95rem;
         text-decoration: none;
+
+        &:hover{
+            cursor: pointer;
+        }
     }
 
     &__button {

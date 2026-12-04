@@ -9,15 +9,15 @@ import "bootstrap";
 import IndexJSX from "./Web/Home/Index.jsx";
 const indexJSX = document.getElementById("index");
 if (indexJSX) {
-    const { url, lang} = indexJSX.dataset;
+    const { url, lang, phoneCountry} = indexJSX.dataset;
     ReactDOM.createRoot(indexJSX).render(
         <IndexJSX
             url={url}
             lang={lang}
+            phoneCountry={phoneCountry}
         />,
     );
 }
-
 
 /*---header.jsx---*/
 import HeaderJSX from "./Web/Layouts/Header.jsx";
@@ -28,6 +28,18 @@ if (headerJSX) {
         <HeaderJSX
             url={url}
             path={path}
+            lang={lang}
+        />,
+    );
+}
+
+/*---footer.jsx---*/
+import FooterJSX from "./Web/Layouts/Footer.jsx";
+const footerJSX = document.getElementById("footer");
+if (footerJSX) {
+    const { lang} = footerJSX.dataset;
+    ReactDOM.createRoot(footerJSX).render(
+        <FooterJSX
             lang={lang}
         />,
     );

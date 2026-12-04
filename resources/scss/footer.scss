@@ -1,0 +1,236 @@
+.fp-footer {
+    // Espaciado común:
+    // Desktop: 2rem vertical y 3rem horizontal.
+    // Móvil: 1.5rem en todos los lados.
+    padding: 2rem 3rem;
+    background-color: #0b0f14;
+    color: #f2f7fc;
+
+    &__container {
+        width: 100%;
+        max-width: 90rem;
+        margin-inline: auto;
+    }
+
+    &__invitation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        padding-bottom: 2.5rem;
+
+        > div {
+            min-width: 0;
+        }
+    }
+
+    &__eyebrow {
+        margin: 0 0 1.25rem;
+        color: #00c8f8;
+        font-family: monospace;
+        font-size: 0.75rem;
+        line-height: 1.7;
+        letter-spacing: 0.12em;
+    }
+
+    &__title {
+        margin: 0;
+        color: #f2f7fc;
+        font-size: clamp(2.25rem, 4vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.04em;
+
+        span {
+            display: block;
+            color: #00c8f8;
+        }
+    }
+
+    &__description {
+        margin: 1.25rem 0 0;
+        color: #a7b4c2;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    &__contact {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        min-height: 3.5rem;
+        max-width: 100%;
+        padding: 1rem 1.5rem;
+        border: 1px solid #00c8f8;
+        background-color: #00c8f8;
+        color: #0b0f14;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.5;
+        text-align: center;
+        cursor: pointer;
+        transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+
+        i {
+            flex-shrink: 0;
+        }
+
+        &:hover {
+            background-color: transparent;
+            color: #00c8f8;
+        }
+    }
+
+    &__main {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 2rem;
+        padding-block: 2rem;
+        border-top: 1px solid rgba(167, 180, 194, 0.16);
+        border-bottom: 1px solid rgba(167, 180, 194, 0.16);
+    }
+
+    &__logo-link {
+        display: inline-block;
+        max-width: 100%;
+    }
+
+    &__logo {
+        display: block;
+        width: 10rem;
+        max-width: 100%;
+        height: auto;
+    }
+
+    &__slogan {
+        margin: 1.25rem 0 0;
+        color: #a7b4c2;
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    &__navigation {
+        .fp-footer__eyebrow {
+            margin-bottom: 0.75rem;
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 2.75rem;
+            color: #f2f7fc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            text-decoration: none;
+            transition: color 0.2s ease;
+
+            &:hover {
+                color: #00c8f8;
+            }
+        }
+    }
+
+    &__bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.25rem;
+
+        p {
+            margin: 0;
+            color: #a7b4c2;
+            font-size: 0.8rem;
+            line-height: 1.7;
+        }
+    }
+
+    &__back {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 0;
+        border: 0;
+        background: transparent;
+        color: #a7b4c2;
+        font-family: inherit;
+        font-size: 0.8rem;
+        line-height: 1.5;
+        cursor: pointer;
+        transition: color 0.2s ease;
+
+        i {
+            color: #00c8f8;
+        }
+
+        &:hover {
+            color: #f2f7fc;
+        }
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+        outline: 2px solid #00c8f8;
+        outline-offset: 4px;
+    }
+
+    @media (max-width: 991.98px) {
+        padding: 1.5rem;
+
+        &__invitation {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding-bottom: 2rem;
+        }
+
+        &__contact {
+            width: 100%;
+        }
+
+        &__main {
+            gap: 1.5rem;
+        }
+
+        &__logo {
+            width: 8rem;
+        }
+
+        &__bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+    }
+
+    @media (max-width: 359.98px) {
+        &__main {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        button,
+        a {
+            transition: none;
+        }
+    }
+}

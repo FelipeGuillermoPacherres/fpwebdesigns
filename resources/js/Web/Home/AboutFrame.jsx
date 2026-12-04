@@ -1,4 +1,5 @@
 import React, { useId } from "react";
+import { openContactModal } from "../../Components/ContactModal.jsx";
 
 const content = {
     es: {
@@ -90,14 +91,18 @@ export default function AboutFrame({ lang = "es" }) {
                         {text.signature}
                     </p>
 
-                    <a className="fp-about__contact" href="#contacto">
+                    <button
+                        type="button"
+                        className="fp-about__contact"
+                        onClick={openContactModal}
+                    >
                         <span>{text.contact}</span>
 
                         <i
                             className="fa-solid fa-arrow-up-right-from-square"
                             aria-hidden="true"
                         />
-                    </a>
+                    </button>
                 </div>
             </div>
         </section>

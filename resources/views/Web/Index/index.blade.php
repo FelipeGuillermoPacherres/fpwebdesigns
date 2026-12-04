@@ -37,5 +37,6 @@
         id="index"
         data-url="{{ url('/') }}"
         data-lang="{{ $lang ?? 'en' }}"
+        data-phone-country="{{ $phoneCountry }}"
     ></div>
 @endsection

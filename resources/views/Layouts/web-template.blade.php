@@ -22,7 +22,7 @@
         @yield('content')
     </section>
 
-    <!-- <div id="footer" data-url="{{ url('/') }}" data-path="{{ request()->path() }}" data-lang="{{ $lang }}"></div> -->
+    <div id="footer" data-lang="{{ $lang }}"></div>
 
 </body>
 </html>

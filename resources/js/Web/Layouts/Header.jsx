@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import logo from "../../../../public/img/fp-web-designs-logo-white.svg"
 import SelectLang from "../../Components/SelectLang.jsx";
+import { openContactModal } from "../../Components/ContactModal.jsx";
 
 export default function Header({ url = '', lang = 'es' }) {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -43,7 +44,7 @@ export default function Header({ url = '', lang = 'es' }) {
 
     function closeMenu() {
         setMenuOpen(false);
-        menuButtonRef.current?.focus();
+        menuButtonRef.current?.focus({ preventScroll: true });
     }
 
     useEffect(() => {
@@ -51,7 +52,7 @@ export default function Header({ url = '', lang = 'es' }) {
 
         const previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
-        closeButtonRef.current?.focus();
+        closeButtonRef.current?.focus({ preventScroll: true });
 
         function handleKeyDown(event) {
             if (event.key === 'Escape') {
@@ -130,13 +131,18 @@ export default function Header({ url = '', lang = 'es' }) {
                         ))}
                     </div>
 
-                    <a
-                        href="#contacto"
+                    <button
+                        type="button"
                         className="fp-header__contact fp-header__desktop-contact"
+                        onClick={openContactModal}
                     >
-                        {text.contact}
-                        <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
-                    </a>
+                        <span>{text.contact}</span>
+
+                        <i
+                            className="fa-solid fa-arrow-up-right-from-square"
+                            aria-hidden="true"
+                        />
+                    </button>
 
                     <button
                         ref={menuButtonRef}
@@ -207,14 +213,15 @@ export default function Header({ url = '', lang = 'es' }) {
                                 </a>
                             ))}
 
-                            <a
-                                href="#contacto"
+                            <button
+                                type="button"
                                 className="fp-header__contact"
-                                onClick={closeMenu}
+                                onClick={openContactModal}
                             >
-                                {text.contact}
+                                <span>{text.contact}</span>
+
                                 <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
-                            </a>
+                            </button>
                         </nav>
                     </div>
                 </div>
